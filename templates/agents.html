@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Delivery Agents{% endblock %}
+{% block page_title %}🛵 Delivery Agents{% endblock %}
+{% block topbar_actions %}<a href="{{ url_for('add_agent') }}" class="btn btn-primary">➕ Add Agent</a>{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Vehicle</th><th>Available</th><th>Total Deliveries</th><th>Active Now</th></tr></thead>
+      <tbody>
+        {% for a in agents %}
+        <tr>
+          <td>#{{ a.Agent_ID }}</td>
+          <td><strong>{{ a.Name }}</strong></td>
+          <td>{{ a.Phone }}</td>
+          <td>{{ a.Vehicle_Type }}</td>
+          <td><span class="badge" style="background:{% if a.Is_Available %}#e8f5e9;color:#27ae60{% else %}#fce4e4;color:#e74c3c{% endif %}">{% if a.Is_Available %}Yes{% else %}No{% endif %}</span></td>
+          <td>{{ a.Total_Deliveries }}</td>
+          <td>{{ a.active_deliveries }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

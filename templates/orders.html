@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Orders{% endblock %}
+{% block page_title %}📋 Orders{% endblock %}
+{% block topbar_actions %}
+<a href="{{ url_for('place_order') }}" class="btn btn-primary">➕ New Order</a>
+{% endblock %}
+{% block content %}
+<div class="card">
+  <form class="search-bar" method="GET" style="flex-wrap:wrap">
+    <select class="form-control" name="status" style="max-width:180px">
+      <option value="">All Statuses</option>
+      {% for s in ['Placed','Preparing','Out_for_Delivery','Delivered','Cancelled'] %}
+      <option value="{{ s }}" {% if status_filter==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <input class="form-control" type="date" name="date_from" value="{{ date_from }}" style="max-width:160px">
+    <input class="form-control" type="date" name="date_to" value="{{ date_to }}" style="max-width:160px">
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('orders') }}" class="btn btn-secondary">Reset</a>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Customer</th><th>Restaurant</th><th>Date</th><th>Status</th><th>Amount</th><th>Payment</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td><strong>#{{ o.Order_ID }}</strong></td>
+          <td>{{ o.Customer }}</td>
+          <td>{{ o.Restaurant }}</td>
+          <td style="white-space:nowrap">{{ o.Order_Date.strftime('%d %b %Y') if o.Order_Date else '—' }}</td>
+          <td><span class="badge badge-{{ o.Status|lower|replace(' ','_') }}">{{ o.Status }}</span></td>
+          <td>₹{{ o.Total_Amount }}</td>
+          <td>
+            {% if o.Payment_Status %}
+            <span class="badge badge-{{ o.Payment_Status|lower }}">{{ o.Payment_Status }}</span>
+            {% else %}<span style="color:var(--muted)">—</span>{% endif %}
+          </td>
+          <td><a href="{{ url_for('order_detail', oid=o.Order_ID) }}" class="btn btn-info btn-sm">👁 View</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8"><div class="empty"><div class="empty-icon">📋</div>No orders found.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

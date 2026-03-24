@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Revenue Report{% endblock %}
+{% block page_title %}💰 Revenue by Restaurant{% endblock %}
+{% block topbar_actions %}<a href="{{ url_for('reports') }}" class="btn btn-secondary">← Reports</a>{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">All-time Revenue (Paid Orders)</span>
+    <span style="font-size:12px;color:var(--muted)">SQL Query 4 — Equivalent</span>
+  </div>
+  <div style="background:#f0f7ff;border:1px solid #bee3f8;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;font-family:'Courier New',monospace;color:#2c5282">
+    SELECT r.Name, SUM(p.Amount) AS Total_Revenue, COUNT(o.Order_ID) AS Total_Orders,
+    ROUND(AVG(p.Amount),2) AS Avg_Order_Value FROM Restaurants r JOIN Orders o ...
+    WHERE p.Payment_Status='Paid' GROUP BY r.Restaurant_ID ORDER BY Total_Revenue DESC
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rank</th><th>Restaurant</th><th>Cuisine</th><th>Total Orders</th><th>Avg Order Value</th><th>Total Revenue</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>
+            {% if loop.index == 1 %}<span style="font-size:20px">🥇</span>
+            {% elif loop.index == 2 %}<span style="font-size:20px">🥈</span>
+            {% elif loop.index == 3 %}<span style="font-size:20px">🥉</span>
+            {% else %}<strong>#{{ loop.index }}</strong>{% endif %}
+          </td>
+          <td><strong>{{ r.Restaurant }}</strong></td>
+          <td>{{ r.Cuisine_Type }}</td>
+          <td>{{ r.Total_Orders }}</td>
+          <td>₹{{ r.Avg_Order_Value }}</td>
+          <td style="font-weight:800;color:var(--primary);font-size:15px">₹{{ "{:,.2f}".format(r.Total_Revenue or 0) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6"><div class="empty"><div class="empty-icon">📊</div>No data available.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

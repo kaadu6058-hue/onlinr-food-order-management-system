@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Login — Food Order System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#e67e22,#c0392b);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.login-card{background:#fff;border-radius:20px;padding:44px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.logo{text-align:center;margin-bottom:32px}
+.logo-icon{font-size:56px;display:block;margin-bottom:8px}
+.logo h1{font-size:22px;font-weight:800;color:#2c3e50}
+.logo p{font-size:13px;color:#7f8c8d;margin-top:4px}
+.form-group{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#2c3e50}
+input{width:100%;padding:11px 14px;border:1.5px solid #e1e4e8;border-radius:10px;font-size:15px;font-family:inherit;transition:.2s}
+input:focus{outline:none;border-color:#e67e22;box-shadow:0 0 0 3px rgba(230,126,34,.15)}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,#e67e22,#c0392b);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px;transition:.2s}
+.btn-login:hover{opacity:.9;transform:translateY(-1px)}
+.alert{padding:12px;background:#fce4e4;color:#c0392b;border-radius:8px;margin-bottom:16px;font-size:13px;border:1px solid #f5c6cb}
+.demo-accounts{margin-top:24px;padding-top:20px;border-top:1px solid #f0f0f0}
+.demo-accounts h4{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#7f8c8d;margin-bottom:12px}
+.demo-row{display:flex;justify-content:space-between;padding:8px 12px;background:#f8f9fa;border-radius:8px;margin-bottom:6px;font-size:12px;cursor:pointer;transition:.15s}
+.demo-row:hover{background:#f0f2f5}
+.demo-row strong{color:#2c3e50}
+.demo-role{background:#e67e22;color:#fff;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="login-card">
+  <div class="logo">
+    <span class="logo-icon">🍔</span>
+    <h1>Food Order System</h1>
+    <p>Online Food Order Management</p>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      <div class="alert">❌ {{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <form method="POST">
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" required autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn-login">🔐 Sign In</button>
+  </form>
+
+  <div class="demo-accounts">
+    <h4>Demo Accounts</h4>
+    <div class="demo-row" onclick="fillLogin('admin','admin123')">
+      <span><strong>admin</strong> / admin123</span>
+      <span class="demo-role">ADMIN</span>
+    </div>
+    <div class="demo-row" onclick="fillLogin('staff','staff123')">
+      <span><strong>staff</strong> / staff123</span>
+      <span class="demo-role" style="background:#3498db">STAFF</span>
+    </div>
+    <div class="demo-row" onclick="fillLogin('customer','cust123')">
+      <span><strong>customer</strong> / cust123</span>
+      <span class="demo-role" style="background:#27ae60">CUSTOMER</span>
+    </div>
+  </div>
+</div>
+<script>
+function fillLogin(u,p){
+  document.querySelector('[name=username]').value=u;
+  document.querySelector('[name=password]').value=p;
+}
+</script>
+</body>
+</html>

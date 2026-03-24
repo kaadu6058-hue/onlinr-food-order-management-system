@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}👤 Customers{% endblock %}
+{% block topbar_actions %}
+{% if session.role in ['admin','staff'] %}
+<a href="{{ url_for('add_customer') }}" class="btn btn-primary">➕ Add Customer</a>
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="card">
+  <form class="search-bar" method="GET">
+    <input class="form-control" name="q" placeholder="🔍 Search by name, email or city…" value="{{ search }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if search %}<a href="{{ url_for('customers') }}" class="btn btn-secondary">Clear</a>{% endif %}
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for c in customers %}
+        <tr>
+          <td>#{{ c.Customer_ID }}</td>
+          <td><strong>{{ c.Name }}</strong></td>
+          <td>{{ c.Email }}</td>
+          <td>{{ c.Phone }}</td>
+          <td>{{ c.City }}</td>
+          <td>{{ c.Registration_Date }}</td>
+          <td><span class="badge" style="background:{% if c.Is_Active %}#e8f5e9;color:#27ae60{% else %}#fce4e4;color:#e74c3c{% endif %}">{% if c.Is_Active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td>
+            {% if session.role in ['admin','staff'] %}
+            <a href="{{ url_for('edit_customer', cid=c.Customer_ID) }}" class="btn btn-secondary btn-sm">✏️ Edit</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8"><div class="empty"><div class="empty-icon">👤</div>No customers found.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

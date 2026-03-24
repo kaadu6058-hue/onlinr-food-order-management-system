@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}{{ restaurant.Name }} Menu{% endblock %}
+{% block page_title %}🍽️ {{ restaurant.Name }} — Menu{% endblock %}
+{% block content %}
+<div style="display:flex;gap:20px;flex-wrap:wrap">
+  <div style="flex:2;min-width:300px">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Menu Items</span>
+        <span class="badge badge-{{ restaurant.Status|lower }}">{{ restaurant.Status }}</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Type</th><th>Available</th>{% if session.role in ['admin','staff'] %}<th>Action</th>{% endif %}</tr></thead>
+          <tbody>
+            {% for item in menu %}
+            <tr>
+              <td><strong>{{ item.Name }}</strong></td>
+              <td>{{ item.Category }}</td>
+              <td>₹{{ item.Price }}</td>
+              <td><span style="font-size:18px">{{ '🌱' if item.Is_Veg else '🍖' }}</span></td>
+              <td><span class="badge" style="background:{% if item.Is_Available %}#e8f5e9;color:#27ae60{% else %}#fce4e4;color:#e74c3c{% endif %}">{% if item.Is_Available %}Yes{% else %}No{% endif %}</span></td>
+              {% if session.role in ['admin','staff'] %}
+              <td><a href="{{ url_for('toggle_menu_item', item_id=item.Item_ID) }}" class="btn btn-secondary btn-sm">Toggle</a></td>
+              {% endif %}
+            </tr>
+            {% else %}
+            <tr><td colspan="6"><div class="empty"><div class="empty-icon">🍽️</div>No menu items yet.</div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {% if session.role in ['admin','staff'] %}
+  <div style="flex:1;min-width:260px">
+    <div class="card">
+      <div class="card-header"><span class="card-title">➕ Add Item</span></div>
+      <form method="POST" action="{{ url_for('add_menu_item', rid=restaurant.Restaurant_ID) }}">
+        <div class="form-group"><label>Name</label><input class="form-control" name="name" required></div>
+        <div class="form-group">
+          <label>Category</label>
+          <select class="form-control" name="category">
+            <option>Starter</option><option>Main</option><option>Sides</option><option>Dessert</option><option>Beverage</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Price (₹)</label><input class="form-control" type="number" name="price" step="0.01" min="1" required></div>
+        <div class="form-group">
+          <label><input type="checkbox" name="is_veg"> 🌱 Vegetarian</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Add Item</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:10px">📍 Info</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:6px">📞 {{ restaurant.Phone }}</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:6px">🍴 {{ restaurant.Cuisine_Type }}</p>
+      <p style="font-size:13px;color:var(--muted)">⭐ Rating: {{ restaurant.Rating }}</p>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

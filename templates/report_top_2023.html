@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Top Restaurant 2023{% endblock %}
+{% block page_title %}🥇 Top Revenue Restaurant — 2023{% endblock %}
+{% block topbar_actions %}<a href="{{ url_for('reports') }}" class="btn btn-secondary">← Reports</a>{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Restaurant with highest revenue in 2023</span>
+    <span style="font-size:12px;color:var(--muted)">SQL Query 4 — Exact</span>
+  </div>
+  <div style="background:#f0f7ff;border:1px solid #bee3f8;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:12px;font-family:'Courier New',monospace;color:#2c5282">
+    SELECT r.Name, SUM(o.Total_Amount) AS Total_Revenue FROM Restaurants r
+    JOIN Orders o ON r.Restaurant_ID=o.Restaurant_ID
+    JOIN Payments p ON o.Order_ID=p.Order_ID
+    WHERE YEAR(o.Order_Date)=2023 AND p.Payment_Status='Paid'
+    GROUP BY r.Restaurant_ID ORDER BY Total_Revenue DESC LIMIT 1
+  </div>
+
+  {% if row %}
+  <div style="text-align:center;padding:32px 0">
+    <div style="font-size:72px;margin-bottom:16px">🥇</div>
+    <div style="font-size:28px;font-weight:800;color:var(--secondary);margin-bottom:8px">{{ row.Name }}</div>
+    <div style="font-size:16px;color:var(--muted);margin-bottom:24px">{{ row.Cuisine_Type }} &nbsp;•&nbsp; {{ row.City }}</div>
+    <div style="display:inline-flex;gap:32px;background:#f8f9fa;padding:20px 40px;border-radius:16px">
+      <div style="text-align:center">
+        <div style="font-size:32px;font-weight:900;color:var(--primary)">₹{{ "{:,.2f}".format(row.Total_Revenue or 0) }}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px">Total Revenue (2023)</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:32px;font-weight:900;color:#3498db">{{ row.Order_Count }}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px">Orders Fulfilled</div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty"><div class="empty-icon">🔍</div>No data available for 2023.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+
+Q1: Customers who placed orders after January 2024
+Q2: Restaurants serving Indian cuisine with rating > 4
+Q3: Customers who ordered from a specific restaurant with item details
+Q4: Restaurant generating highest revenue in 2023
+Q5: Average order value and count per month per restaurant
+Q6: Most expensive single order with customer and restaurant details

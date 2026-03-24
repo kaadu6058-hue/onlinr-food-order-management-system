@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}📊 Dashboard{% endblock %}
+
+{% block topbar_actions %}
+<a href="{{ url_for('place_order') }}" class="btn btn-primary">➕ New Order</a>
+{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">📋</div>
+    <div><div class="stat-value">{{ stats.total_orders }}</div><div class="stat-label">Total Orders</div></div>
+  </div>
+  <div class="stat-card" style="border-color:#3498db">
+    <div class="stat-icon">👥</div>
+    <div><div class="stat-value">{{ stats.total_customers }}</div><div class="stat-label">Customers</div></div>
+  </div>
+  <div class="stat-card" style="border-color:#27ae60">
+    <div class="stat-icon">🏪</div>
+    <div><div class="stat-value">{{ stats.total_restaurants }}</div><div class="stat-label">Restaurants</div></div>
+  </div>
+  <div class="stat-card" style="border-color:#9b59b6">
+    <div class="stat-icon">💰</div>
+    <div><div class="stat-value">₹{{ "{:,.0f}".format(stats.total_revenue or 0) }}</div><div class="stat-label">Total Revenue (Paid)</div></div>
+  </div>
+  <div class="stat-card" style="border-color:#e74c3c">
+    <div class="stat-icon">⏳</div>
+    <div><div class="stat-value">{{ stats.pending_orders }}</div><div class="stat-label">Pending Orders</div></div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🕐 Recent Orders</span>
+      <a href="{{ url_for('orders') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Customer</th><th>Restaurant</th><th>Status</th><th>Amount</th></tr></thead>
+        <tbody>
+          {% for o in recent_orders %}
+          <tr>
+            <td><a href="{{ url_for('order_detail', oid=o.Order_ID) }}" style="color:var(--primary);font-weight:600">#{{ o.Order_ID }}</a></td>
+            <td>{{ o.Customer }}</td>
+            <td>{{ o.Restaurant }}</td>
+            <td><span class="badge badge-{{ o.Status|lower|replace(' ','_') }}">{{ o.Status }}</span></td>
+            <td>₹{{ o.Total_Amount }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🏆 Top Restaurants by Revenue</span>
+      <a href="{{ url_for('report_revenue') }}" class="btn btn-secondary btn-sm">Full Report</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Restaurant</th><th>Orders</th><th>Revenue</th></tr></thead>
+        <tbody>
+          {% for r in top_restaurants %}
+<tr>
+  <td><strong>{{ loop.index }}</strong></td>
+  <td>{{ r.Name }}</td>
+  <td>{{ r.order_count }}</td>
+  <td>₹{{ "{:,.0f}".format(r.revenue or 0) }}</td>
+</tr>
+{% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Make enumerate available in jinja
+</script>
+{% endblock %}

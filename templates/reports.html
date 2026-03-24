@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}📈 Reports{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+
+  <a href="{{ url_for('report_revenue') }}" style="text-decoration:none">
+    <div class="card" style="cursor:pointer;transition:.2s;border-left:4px solid #e67e22" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+      <div style="font-size:40px;margin-bottom:12px">💰</div>
+      <div style="font-size:17px;font-weight:700;color:var(--secondary);margin-bottom:6px">Revenue by Restaurant</div>
+      <div style="font-size:13px;color:var(--muted)">Total revenue, order count and average order value per restaurant. (Query 4 equivalent)</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('report_monthly') }}" style="text-decoration:none">
+    <div class="card" style="cursor:pointer;transition:.2s;border-left:4px solid #3498db" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+      <div style="font-size:40px;margin-bottom:12px">📅</div>
+      <div style="font-size:17px;font-weight:700;color:var(--secondary);margin-bottom:6px">Monthly Order Summary</div>
+      <div style="font-size:13px;color:var(--muted)">Average order value and order count per month per restaurant. (Query 5 equivalent)</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('report_top_orders') }}" style="text-decoration:none">
+    <div class="card" style="cursor:pointer;transition:.2s;border-left:4px solid #9b59b6" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+      <div style="font-size:40px;margin-bottom:12px">🏆</div>
+      <div style="font-size:17px;font-weight:700;color:var(--secondary);margin-bottom:6px">Top Orders by Value</div>
+      <div style="font-size:13px;color:var(--muted)">Most expensive orders with full customer and restaurant details. (Query 6 equivalent)</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('report_customers_active') }}" style="text-decoration:none">
+    <div class="card" style="cursor:pointer;transition:.2s;border-left:4px solid #27ae60" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+      <div style="font-size:40px;margin-bottom:12px">👥</div>
+      <div style="font-size:17px;font-weight:700;color:var(--secondary);margin-bottom:6px">Active Customers (Post Jan 2024)</div>
+      <div style="font-size:13px;color:var(--muted)">Customers who placed orders after January 2024, ranked by order count. (Query 1 equivalent)</div>
+    </div>
+  </a>
+
+  <a href="{{ url_for('report_top_restaurant_2023') }}" style="text-decoration:none">
+    <div class="card" style="cursor:pointer;transition:.2s;border-left:4px solid #e74c3c" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
+      <div style="font-size:40px;margin-bottom:12px">🥇</div>
+      <div style="font-size:17px;font-weight:700;color:var(--secondary);margin-bottom:6px">Top Revenue Restaurant 2023</div>
+      <div style="font-size:13px;color:var(--muted)">The single restaurant that generated the highest revenue in 2023. (Query 4 exact)</div>
+    </div>
+  </a>
+
+</div>
+{% endblock %}

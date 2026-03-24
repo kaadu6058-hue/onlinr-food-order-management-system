@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Add Restaurant{% endblock %}
+{% block page_title %}➕ Add Restaurant{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Restaurant Name</label>
+        <input class="form-control" name="name" required>
+      </div>
+      <div class="form-group">
+        <label>Cuisine Type</label>
+        <select class="form-control" name="cuisine">
+          {% for c in ['Indian','Chinese','Italian','Mexican','Continental','South Indian','North Indian','Street Food','Biryani','Japanese'] %}
+          <option>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <input class="form-control" name="city" required>
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input class="form-control" name="phone" required>
+      </div>
+      <div class="form-group">
+        <label>Opening Year</label>
+        <input class="form-control" type="number" name="opening_year" min="1990" max="2025" required>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select class="form-control" name="status">
+          <option>Open</option><option>Closed</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Address</label>
+      <textarea class="form-control" name="address" rows="2" required></textarea>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button type="submit" class="btn btn-primary">💾 Save</button>
+      <a href="{{ url_for('restaurants') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

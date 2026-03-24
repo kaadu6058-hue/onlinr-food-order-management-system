@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.Order_ID }}{% endblock %}
+{% block page_title %}📋 Order #{{ order.Order_ID }}{% endblock %}
+{% block topbar_actions %}
+<a href="{{ url_for('orders') }}" class="btn btn-secondary">← Back to Orders</a>
+{% endblock %}
+{% block content %}
+{% if order %}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+  <!-- Order Info -->
+  <div class="card">
+    <div class="card-header"><span class="card-title">📋 Order Details</span>
+      <span class="badge badge-{{ order.Status|lower|replace(' ','_') }}">{{ order.Status }}</span>
+    </div>
+    <table style="font-size:13.5px">
+      <tr><td style="padding:8px;color:var(--muted);width:140px">Customer</td><td><strong>{{ order.Customer }}</strong></td></tr>
+      <tr><td style="padding:8px;color:var(--muted)">Phone</td><td>{{ order.CPhone }}</td></tr>
+      <tr><td style="padding:8px;color:var(--muted)">Email</td><td>{{ order.Email }}</td></tr>
+      <tr><td style="padding:8px;color:var(--muted)">Restaurant</td><td><strong>{{ order.Restaurant }}</strong> ({{ order.Cuisine_Type }})</td></tr>
+      <tr><td style="padding:8px;color:var(--muted)">Order Date</td><td>{{ order.Order_Date }}</td></tr>
+      <tr><td style="padding:8px;color:var(--muted)">Delivery Charge</td><td>₹{{ order.Delivery_Charges }}</td></tr>
+      <tr><td style="padding:8px;color:var(--muted)">Total</td><td style="font-size:18px;font-weight:800;color:var(--primary)">₹{{ order.Total_Amount }}</td></tr>
+    </table>
+    {% if order.Special_Instructions %}
+    <p style="margin-top:10px;font-size:13px;background:#f8f9fa;padding:10px;border-radius:8px">📝 {{ order.Special_Instructions }}</p>
+    {% endif %}
+    {% if session.role in ['admin','staff'] %}
+    <form method="POST" action="{{ url_for('update_order_status', oid=order.Order_ID) }}" style="margin-top:16px;display:flex;gap:8px">
+      <select name="status" class="form-control">
+        {% for s in ['Placed','Preparing','Out_for_Delivery','Delivered','Cancelled'] %}
+        <option {% if order.Status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary btn-sm">Update</button>
+    </form>
+    {% endif %}
+  </div>
+
+  <div>
+    <!-- Payment -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-header"><span class="card-title">💳 Payment</span></div>
+      {% if payment %}
+      <table style="font-size:13.5px">
+        <tr><td style="padding:8px;color:var(--muted);width:140px">Method</td><td><strong>{{ payment.Payment_Method }}</strong></td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Status</td><td><span class="badge badge-{{ payment.Payment_Status|lower }}">{{ payment.Payment_Status }}</span></td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Amount</td><td>₹{{ payment.Amount }}</td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Date</td><td>{{ payment.Payment_Date }}</td></tr>
+      </table>
+      {% else %}<p style="color:var(--muted);font-size:13px">No payment record.</p>{% endif %}
+    </div>
+
+    <!-- Delivery -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">🛵 Delivery</span></div>
+      {% if delivery %}
+      <table style="font-size:13.5px">
+        <tr><td style="padding:8px;color:var(--muted);width:140px">Agent</td><td><strong>{{ delivery.Agent }}</strong></td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Phone</td><td>{{ delivery.AgentPhone }}</td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Vehicle</td><td>{{ delivery.Vehicle_Type }}</td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Status</td><td><strong>{{ delivery.Delivery_Status }}</strong></td></tr>
+        <tr><td style="padding:8px;color:var(--muted)">Assigned</td><td>{{ delivery.Assigned_At }}</td></tr>
+        {% if delivery.Delivered_At %}<tr><td style="padding:8px;color:var(--muted)">Delivered</td><td>{{ delivery.Delivered_At }}</td></tr>{% endif %}
+      </table>
+      {% else %}<p style="color:var(--muted);font-size:13px">No delivery assigned yet.</p>{% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Items -->
+<div class="card">
+  <div class="card-header"><span class="card-title">🛒 Items Ordered</span></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><strong>{{ item.Name }}</strong></td>
+          <td>{{ item.Quantity }}</td>
+          <td>₹{{ item.Unit_Price }}</td>
+          <td>₹{{ item.Subtotal }}</td>
+        </tr>
+        {% endfor %}
+        <tr style="background:#f8f9fa">
+          <td colspan="3" style="text-align:right;font-weight:700;padding:12px 14px">Total (incl. delivery)</td>
+          <td style="font-weight:800;font-size:16px;color:var(--primary)">₹{{ order.Total_Amount }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Review -->
+{% if review %}
+<div class="card">
+  <div class="card-header"><span class="card-title">⭐ Customer Review</span></div>
+  <p style="font-size:24px;margin-bottom:8px">{{ '⭐' * review.Rating }}</p>
+  {% if review.Comment %}<p style="font-size:14px;color:var(--text)">{{ review.Comment }}</p>{% endif %}
+  <p style="font-size:12px;color:var(--muted);margin-top:8px">Submitted on {{ review.Review_Date }}</p>
+</div>
+{% endif %}
+{% else %}
+<div class="empty"><div class="empty-icon">📋</div>Order not found.</div>
+{% endif %}
+{% endblock %}
