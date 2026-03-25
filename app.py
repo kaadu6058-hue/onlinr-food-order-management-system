@@ -2,15 +2,17 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 import mysql.connector
 from functools import wraps
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 app.secret_key = 'food_order_secret_2024'
 
 DB_CONFIG = dict(
-    host='localhost',
-    user='root',
-    password='Pubg@123',
-    database='food_order_db',
+    host=os.environ.get('MYSQLHOST', 'localhost'),
+    user=os.environ.get('MYSQLUSER', 'root'),
+    password=os.environ.get('MYSQLPASSWORD', 'Pubg@123'),
+    database=os.environ.get('MYSQLDATABASE', 'food_order_db'),
+    port=int(os.environ.get('MYSQLPORT', 3306)),
     charset='utf8mb4'
 )
 
